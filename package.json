@@ -1,0 +1,22 @@
+{
+  "name": "zhuatech-bookingdesk",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "verify": "node build.js && node --check test/api.js && node --check test/browser.js",
+    "test": "node test/api.js && node test/browser.js",
+    "setup": "node scripts/init-env.js",
+    "backup": "node scripts/database.js backup"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "description": "知华综合预约 · 门店日历、服务人员排班、预约与到店核验",
+  "author": "上海如静知华信息科技有限公司",
+  "homepage": "https://www.zhuatech.cn/"
+}

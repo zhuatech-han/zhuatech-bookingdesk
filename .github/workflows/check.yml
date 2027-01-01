@@ -1,0 +1,25 @@
+name: BookingDesk
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      COMPOSE_PROJECT_NAME: bd19ci
+      CHANNEL: chromium
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci && npm run verify
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/init-env.js && docker compose up -d --build --wait
+      - run: npm test
+      - run: sh test/restore.sh
+      - if: always()
+        run: |
+          docker compose down -v
+          if test -f .env.recovery; then docker compose -p bd19cirestore --env-file .env.recovery down -v; fi
